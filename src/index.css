@@ -1,0 +1,149 @@
+:root {
+  --bg: #1e1e2e;
+  --panel: #27293d;
+  --fg: #e4e4ef;
+  --accent: #89b4fa;
+  --border: #3b3d54;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 1rem;
+  gap: 0.75rem;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.toolbar h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+button {
+  background: var(--accent);
+  color: #11111b;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.controls {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.filename {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #a6adc8;
+}
+
+.filename input {
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+}
+
+.validation {
+  font-size: 0.8rem;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  line-height: 1.4;
+}
+
+.validation.error {
+  background: #3a1f2a;
+  color: #f38ba8;
+  border: 1px solid #5a2a3a;
+}
+
+.validation.ok {
+  color: #a6e3a1;
+}
+
+.validation.warn {
+  color: #f9e2af;
+}
+
+.editor-wrap {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Gutter and editor must share font, line-height and vertical padding so the
+   line numbers stay aligned with the text rows. */
+.gutter {
+  margin: 0;
+  padding: 1rem 0.5rem;
+  text-align: right;
+  color: #6c7086;
+  background: #1f2030;
+  border-right: 1px solid var(--border);
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  line-height: 1.5;
+  white-space: pre;
+  overflow: hidden;
+  user-select: none;
+}
+
+.editor {
+  flex: 1;
+  resize: none;
+  background: var(--panel);
+  color: var(--fg);
+  border: none;
+  padding: 1rem;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  line-height: 1.5;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+}
